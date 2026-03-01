@@ -1,17 +1,46 @@
 <?php
-include 'fungsi.php';
+include "fungsi.php";
 
-echo "<h3>Hitung Gaji</h3>";
-$hasil = hitungGaji(5000000, 1000000);
-echo "Total Gaji: Rp $hasil <br><br>";
+$gaji = "";
+$bonus = "";
+$total = "";
 
-echo "<h3>Status Mahasiswa</h3>";
-echo cekStatusMahasiswa(1) . "<br>";
-echo cekStatusMahasiswa(0) . "<br><br>";
+if (isset($_POST['hitung'])) {
+    $gaji = $_POST['gaji'];
+    $bonus = $_POST['bonus'];
 
-$statusData = [1, 0, 1];
-
-foreach ($statusData as $status) {
-    echo cekStatusMahasiswa($status) . "<br>";
+    $total = hitungGaji($gaji, $bonus);
 }
 ?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Hitung Gaji</title>
+</head>
+<body style="background-color:#e6e6e6; padding:20px; font-family:Arial;">
+
+    <h2>Form Hitung Gaji</h2>
+
+    <form method="POST">
+        <label>Gaji:</label><br>
+        <input type="number" step="0.01" name="gaji"
+                value="<?php echo $gaji; ?>" required><br><br>
+
+        <label>Bonus:</label><br>
+        <input type="number" step="0.01" name="bonus"
+                value="<?php echo $bonus; ?>" required><br><br>
+
+        <button type="submit" name="hitung">Hitung</button>
+    </form>
+
+    <h3>Hasil</h3>
+
+    <?php
+    if ($total !== "") {
+        echo "Total gaji = " . number_format($total, 2);
+    }
+    ?>
+
+</body>
+</html>
